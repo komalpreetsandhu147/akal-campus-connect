@@ -1,0 +1,19 @@
+# Environment / Local Config Overrides
+.env
+*.local.php
+
+# Logs & Temp
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE
+.vscode/
+.idea/
+
+# Keep uploads folder structure but ignore future user uploads if desired
+uploads/*/*
+!uploads/*/.gitkeep
