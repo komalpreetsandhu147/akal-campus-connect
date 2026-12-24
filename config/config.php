@@ -31,11 +31,14 @@ define('DB_PORT', 3307);
 
 // Base URL Auto-detection
 if (!defined('BASE_URL')) {
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $hostOnly = strtolower(preg_replace('/:\d+$/', '', $host));
+    $isTunnelHttps = (bool)preg_match('/\.(lhr\.life|localhost\.run|trycloudflare\.com|ngrok-free\.app|ngrok\.io)$/i', $hostOnly);
     $isHttps = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
         || (isset($_SERVER['SERVER_PORT']) && $_SERVER['SERVER_PORT'] == 443)
-        || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https');
+        || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower($_SERVER['HTTP_X_FORWARDED_PROTO']) === 'https')
+        || $isTunnelHttps;
     $protocol = $isHttps ? "https://" : "http://";
-    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
     
     // Calculate folder path relative to document root
     $scriptName = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
